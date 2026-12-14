@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { useParams } from 'react-router'
 import { AccentRings, Logo, TokenIcon } from '../components/Brand'
 import { Icon, type IconName } from '../components/Icon'
-import { Button, Card, copyText, cx, EmptyState, Frame, LinkButton, Skeleton, TopBar } from '../components/ui'
+import { Button, Card, CoinGeckoFooter, copyText, cx, EmptyState, Frame, LinkButton, Skeleton, TopBar } from '../components/ui'
 import { useTransfer } from '../hooks/useTransfer'
 import { common } from '../i18n/common'
 import { sendConfirmDict } from '../i18n/send'
@@ -209,6 +209,7 @@ export default function SendShare() {
               {t('backHome')}
             </LinkButton>
           )}
+          <CoinGeckoFooter />
         </>
       )}
     </div>
