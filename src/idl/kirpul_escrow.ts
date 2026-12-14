@@ -5,7 +5,7 @@
  * IDL can be found at `target/idl/kirpul_escrow.json`.
  */
 export type KirpulEscrow = {
-  "address": "GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN",
+  "address": "FEg5M4YFSTv49ReEYcy2pRhg4KvEAPugkZ18wui5w8gV",
   "metadata": {
     "name": "kirpulEscrow",
     "version": "0.1.0",
@@ -642,7 +642,7 @@ export type KirpulEscrow = {
     {
       "name": "usdtMint",
       "type": "pubkey",
-      "value": "9S3jmWL5sfXAM23sNApzkU2oZu2XCVwvhUkKxd8fjF1L"
+      "value": "3htdmesY6qHBe129oo6NGvAPHdyVGg9GxkXJQKzSM8Na"
     }
   ]
 };

@@ -77,7 +77,7 @@ describe('program IDL hasil anchor build', () => {
   })
 
   it('USDT: create memakai mint USDT, mint lain ditolak di klien', async () => {
-    expect(program.programId.toBase58()).toBe('GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN')
+    expect(program.programId.toBase58()).toBe('FEg5M4YFSTv49ReEYcy2pRhg4KvEAPugkZ18wui5w8gV')
     expect(PROGRAM_USDC_MINT.toBase58()).toBe('4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU')
     expect(isAllowedMint(PROGRAM_USDT_MINT)).toBe(true)
     expect(isAllowedMint(Keypair.generate().publicKey)).toBe(false)
