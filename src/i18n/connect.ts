@@ -1,0 +1,36 @@
+import { defineDict } from '../lib/i18n'
+
+export const connect = defineDict({
+  en: {
+    title: 'Connect to continue',
+    sub: 'Your keys stay in your wallet. We only ask you to sign in.',
+    wallets: 'Wallets',
+    detected: 'Detected',
+    install: 'Install',
+    connecting: 'Connecting',
+    connected: 'Connected',
+    openSite: 'Opens {site} in a new tab',
+    rejected: 'You closed the request. Tap a wallet to try again.',
+    failed: "Couldn't connect to {wallet}. Open the wallet, unlock it, then try again.",
+    or: 'or',
+    email: 'Continue with email',
+    soon: 'Coming soon',
+    footer: 'Solana Devnet',
+  },
+  id: {
+    title: 'Hubungkan untuk lanjut',
+    sub: 'Kunci tetap di wallet kamu. Kami hanya meminta kamu masuk.',
+    wallets: 'Wallet',
+    detected: 'Terdeteksi',
+    install: 'Pasang',
+    connecting: 'Menghubungkan',
+    connected: 'Terhubung',
+    openSite: 'Membuka {site} di tab baru',
+    rejected: 'Permintaan ditutup. Ketuk wallet untuk mencoba lagi.',
+    failed: 'Gagal terhubung ke {wallet}. Buka wallet, buka kuncinya, lalu coba lagi.',
+    or: 'atau',
+    email: 'Lanjut dengan email',
+    soon: 'Segera hadir',
+    footer: 'Solana Devnet',
+  },
+})

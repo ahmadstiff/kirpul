@@ -1,0 +1,23 @@
+skip_local_validator = true
+
+[toolchain]
+anchor_version = "1.2.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+kirpul_escrow = "GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN"
+
+[programs.devnet]
+kirpul_escrow = "GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN"
+
+[provider]
+cluster = "localnet"
+wallet = ".keys/deployer.json"
+
+[scripts]
+test = "cargo test"
+
+[hooks]

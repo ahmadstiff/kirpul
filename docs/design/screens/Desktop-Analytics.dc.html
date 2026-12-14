@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Kirpul: desktop analytics</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#111814}
+.num{font-variant-numeric:tabular-nums}
+
+</style>
+</helmet>
+<div style="min-height: 100vh; background: linear-gradient(180deg, #DCEAE3 0%, #EEF4F1 34%, #F6F7F7 70%); color: #111814; font-family: 'Plus Jakarta Sans', system-ui, sans-serif">
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 56px; box-sizing: border-box; display: flex; gap: 40px; align-items: flex-start">
+<aside style="width: 240px; flex: none; box-sizing: border-box; padding: 24px 16px; border-radius: 28px; background: rgba(255,255,255,.78); box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); display: flex; flex-direction: column; gap: 32px; position: sticky; top: 24px; min-height: calc(100vh - 48px)">
+  <div style="padding: 0 8px"><span role="img" aria-label="Kirpul" style="display: inline-flex; align-items: center; gap: 7px"><svg width="30" height="30" viewBox="0 0 48 48" aria-hidden="true" style="flex: none; display: block"><rect width="48" height="48" rx="14" fill="#111814"></rect><path d="M24 10.5 37 21.6V34.5Q37 37.5 34 37.5H14Q11 37.5 11 34.5V21.6Z" fill="#EBF441" stroke="#EBF441" stroke-width="2" stroke-linejoin="round"></path><path d="M24 18.6V30.2M19.2 25.6 24 30.4l4.8-4.8" fill="none" stroke="#111814" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="font-size: 21px; font-weight: 800; letter-spacing: -0.035em; color: #111814; line-height: 1">kirpul</span></span></div>
+  <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 4px"><a href="Desktop-Home.dc.html" style="height: 48px; padding: 0 16px; border-radius: 16px; color: #3D4A44; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-5.5h-5V20H5a1 1 0 0 1-1-1z"></path></svg>Home</a><a href="Activity.dc.html" style="height: 48px; padding: 0 16px; border-radius: 16px; color: #3D4A44; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 7h11"></path><path d="M15 4l3 3-3 3"></path><path d="M17 17H6"></path><path d="M9 14l-3 3 3 3"></path></svg>Activity</a><a href="SendToken.dc.html" style="height: 48px; padding: 0 16px; border-radius: 16px; color: #3D4A44; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M7 17L17 7"></path><path d="M8 7h9v9"></path></svg>Send</a><a href="Desktop-Analytics.dc.html" aria-current="page" style="height: 48px; padding: 0 16px; border-radius: 16px; background: #111814; color: #FFFFFF; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 700; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 20h16"></path><path d="M7 16v-5"></path><path d="M12 16V7"></path><path d="M17 16v-8"></path></svg>Analytics</a><a href="Profile.dc.html" style="height: 48px; padding: 0 16px; border-radius: 16px; color: #3D4A44; display: flex; align-items: center; gap: 12px; font-size: 15px; font-weight: 600; text-decoration: none"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="8.5" r="3.5"></circle><path d="M5 20c.8-3.6 3.6-5.5 7-5.5s6.2 1.9 7 5.5"></path></svg>Profile</a></nav>
+  <div style="flex-grow: 1"></div>
+  <div style="display: flex; flex-direction: column; gap: 12px; padding: 0 4px">
+    <span style="height: 40px; padding: 0 14px; border-radius: 999px; background: #F0F3F2; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #3D4A44; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M4 7.5A2.5 2.5 0 0 1 6.5 5H17v3"></path><rect x="4" y="8" width="16" height="11" rx="2.5"></rect><path d="M16 13.5h1"></path></svg>7xKp…9f2A</span>
+    <div role="group" aria-label="Language" style="height: 36px; box-sizing: border-box; padding: 4px 4px 4px 10px; border-radius: 999px; background: rgba(255,255,255,.85); box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); display: inline-flex; align-items: center; gap: 4px; color: #3D4A44"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17"></path><path d="M12 3.5c2.4 2.5 3.5 5.3 3.5 8.5s-1.1 6-3.5 8.5c-2.4-2.5-3.5-5.3-3.5-8.5s1.1-6 3.5-8.5z"></path></svg><button type="button" aria-pressed="true" style="height: 28px; min-width: 36px; padding: 0 8px; border-radius: 999px; border: 0; background: #111814; color: #FFFFFF; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: .02em">EN</button><button type="button" aria-pressed="false" style="height: 28px; min-width: 36px; padding: 0 8px; border-radius: 999px; border: 0; background: transparent; color: #66726C; font-family: inherit; font-size: 12px; font-weight: 700; letter-spacing: .02em">ID</button></div>
+  </div>
+</aside>
+<main style="flex: 1; min-width: 0; padding-top: 8px">
+<header style="display: flex; align-items: center; justify-content: space-between">
+  <h1 style="margin: 0; font-size: 32px; font-weight: 700; letter-spacing: -0.04em">Analytics</h1>
+  <div style="display: flex; gap: 8px; flex: none"><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: #111814; color: #FFFFFF; box-shadow: none; font-family: inherit; font-size: 13px; font-weight: 700; white-space: nowrap">This month</button><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: rgba(255,255,255,.85); color: #3D4A44; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); font-family: inherit; font-size: 13px; font-weight: 700; white-space: nowrap">3 months</button><button type="button" style="height: 36px; padding: 0 14px; border-radius: 999px; border: 0; background: rgba(255,255,255,.85); color: #3D4A44; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); font-family: inherit; font-size: 13px; font-weight: 700; white-space: nowrap">Year</button></div>
+</header>
+<div style="margin-top: 28px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px">
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); "><span style="font-size: 13px; font-weight: 600; color: #66726C; display: flex; align-items: center; gap: 8px">Sent this month</span>
+<span class="num" style="display: block; margin-top: 10px; font-size: 28px; font-weight: 700; letter-spacing: -0.035em">$482.30</span>
+<span class="num" style="display: block; margin-top: 4px; font-size: 13px; color: #66726C">≈ Rp 7.8M</span></div>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); "><span style="font-size: 13px; font-weight: 600; color: #66726C; display: flex; align-items: center; gap: 8px">Transfers</span>
+<span class="num" style="display: block; margin-top: 10px; font-size: 28px; font-weight: 700; letter-spacing: -0.035em">6</span>
+<span class="num" style="display: block; margin-top: 4px; font-size: 13px; color: #66726C">4 claimed, 1 waiting</span></div>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); "><span style="font-size: 13px; font-weight: 600; color: #66726C; display: flex; align-items: center; gap: 8px">Avg rate</span>
+<span class="num" style="display: block; margin-top: 10px; font-size: 28px; font-weight: 700; letter-spacing: -0.035em">Rp 16,140</span>
+<span class="num" style="display: block; margin-top: 4px; font-size: 13px; color: #66726C">per USDC</span></div>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 20px 22px; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); "><span style="font-size: 13px; font-weight: 600; color: #66726C; display: flex; align-items: center; gap: 8px">Fees saved vs bank<span style="height: 20px; padding: 0 8px; border-radius: 999px; background: #F0F3F2; color: #3D4A44; font-size: 11px; font-weight: 700; display: inline-flex; align-items: center">estimate</span></span>
+<span class="num" style="display: block; margin-top: 10px; font-size: 28px; font-weight: 700; letter-spacing: -0.035em">Rp 212,000</span>
+<span class="num" style="display: block; margin-top: 4px; font-size: 13px; color: #66726C">compared with a bank wire</span></div>
+</div>
+<div style="margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px">
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); "><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Sent per month</h2><span style="font-size: 13px; color: #66726C">in USDC</span></div>
+  <div style="margin-top: 20px"><svg width="100%" height="256" viewBox="0 0 600 256" role="img" aria-label="Sent per month, July to December, highest in December"><rect x="24" y="136.0" width="56" height="84.0" rx="12" fill="#ACD0BF"></rect><text x="52.0" y="244" text-anchor="middle" font-size="13" font-weight="500" fill="#66726C" font-family="Plus Jakarta Sans, sans-serif">Jul</text><text x="52.0" y="128.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3D4A44" font-family="Plus Jakarta Sans, sans-serif">$210</text><rect x="120" y="92.0" width="56" height="128.0" rx="12" fill="#ACD0BF"></rect><text x="148.0" y="244" text-anchor="middle" font-size="13" font-weight="500" fill="#66726C" font-family="Plus Jakarta Sans, sans-serif">Aug</text><text x="148.0" y="84.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3D4A44" font-family="Plus Jakarta Sans, sans-serif">$320</text><rect x="216" y="148.0" width="56" height="72.0" rx="12" fill="#ACD0BF"></rect><text x="244.0" y="244" text-anchor="middle" font-size="13" font-weight="500" fill="#66726C" font-family="Plus Jakarta Sans, sans-serif">Sep</text><text x="244.0" y="140.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3D4A44" font-family="Plus Jakarta Sans, sans-serif">$180</text><rect x="312" y="58.0" width="56" height="162.0" rx="12" fill="#ACD0BF"></rect><text x="340.0" y="244" text-anchor="middle" font-size="13" font-weight="500" fill="#66726C" font-family="Plus Jakarta Sans, sans-serif">Oct</text><text x="340.0" y="50.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3D4A44" font-family="Plus Jakarta Sans, sans-serif">$405</text><rect x="408" y="80.0" width="56" height="140.0" rx="12" fill="#ACD0BF"></rect><text x="436.0" y="244" text-anchor="middle" font-size="13" font-weight="500" fill="#66726C" font-family="Plus Jakarta Sans, sans-serif">Nov</text><text x="436.0" y="72.0" text-anchor="middle" font-size="12" font-weight="600" fill="#3D4A44" font-family="Plus Jakarta Sans, sans-serif">$350</text><rect x="504" y="27.1" width="56" height="192.9" rx="12" fill="#EBF441" stroke="#111814" stroke-width="1.5"></rect><text x="532.0" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#111814" font-family="Plus Jakarta Sans, sans-serif">Dec</text><text x="532.0" y="19.1" text-anchor="middle" font-size="12" font-weight="600" fill="#3D4A44" font-family="Plus Jakarta Sans, sans-serif">$482.3</text></svg></div></div>
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); "><h2 style="margin: 0; font-size: 17px; font-weight: 700">By recipient</h2>
+  <div style="margin-top: 24px; display: flex; flex-direction: column; gap: 22px">
+    <div style="display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <span style="width: 36px; height: 36px; border-radius: 999px; background: #ACD0BF; color: #25473C; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none">M</span>
+    <span style="flex: 1; font-size: 15px; font-weight: 700">Mom</span>
+    <span class="num" style="font-size: 14px; color: #66726C">$299.00</span>
+    <span class="num" style="width: 44px; text-align: right; font-size: 15px; font-weight: 700">62%</span>
+  </div>
+  <span style="display: block; height: 6px; width: 62%; border-radius: 999px; background: #25473C"></span>
+</div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <span style="width: 36px; height: 36px; border-radius: 999px; background: #ACD0BF; color: #25473C; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none">D</span>
+    <span style="flex: 1; font-size: 15px; font-weight: 700">Dad</span>
+    <span class="num" style="font-size: 14px; color: #66726C">$135.00</span>
+    <span class="num" style="width: 44px; text-align: right; font-size: 15px; font-weight: 700">28%</span>
+  </div>
+  <span style="display: block; height: 6px; width: 28%; border-radius: 999px; background: #478B79"></span>
+</div>
+    <div style="display: flex; flex-direction: column; gap: 10px">
+  <div style="display: flex; align-items: center; gap: 12px">
+    <span style="width: 36px; height: 36px; border-radius: 999px; background: #ACD0BF; color: #25473C; font-size: 13px; font-weight: 700; display: inline-flex; align-items: center; justify-content: center; flex: none">D</span>
+    <span style="flex: 1; font-size: 15px; font-weight: 700">Dimas</span>
+    <span class="num" style="font-size: 14px; color: #66726C">$48.30</span>
+    <span class="num" style="width: 44px; text-align: right; font-size: 15px; font-weight: 700">10%</span>
+  </div>
+  <span style="display: block; height: 6px; width: 10%; border-radius: 999px; background: #ACD0BF"></span>
+</div>
+  </div></div>
+</div>
+<div style="margin-top: 24px">
+  <div style="background: #FFFFFF; border-radius: 24px; padding: 22px 24px; box-shadow: 0 1px 2px rgba(37,71,60,.06), 0 10px 28px rgba(37,71,60,.07); "><div style="display: flex; align-items: center; justify-content: space-between"><h2 style="margin: 0; font-size: 17px; font-weight: 700">Rate you got vs market</h2><div style="display: flex; gap: 18px; font-size: 13px; color: #66726C"><span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 3px; border-radius: 2px; background: #25473C"></span>You got</span><span style="display: flex; align-items: center; gap: 6px"><span style="width: 16px; height: 0; border-top: 2px dashed #ACD0BF"></span>Market</span></div></div>
+  <div style="margin-top: 16px"><svg width="100%" height="140" viewBox="0 0 900 140" preserveAspectRatio="none" role="img" aria-label="Rate you got closely follows the market rate">
+  <polyline points="0.0,132.0 128.6,102.5 257.1,61.1 385.7,78.9 514.3,37.5 642.9,31.6 771.4,8.0 900.0,13.9" fill="none" stroke="#ACD0BF" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"></polyline>
+  <polyline points="0.0,120.2 128.6,96.6 257.1,73.0 385.7,84.8 514.3,43.4 642.9,49.3 771.4,19.8 900.0,25.7" fill="none" stroke="#25473C" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"></polyline>
+</svg></div>
+  <p style="margin: 12px 0 0; text-align: left; font-size: 12px; color: #66726C; flex: none"><a href="https://www.coingecko.com/en/api" style="color: #66726C">Data by CoinGecko API</a></p></div>
+</div>
+</main>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1060}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,279 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Activity.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "11 Activity",
+      "w": 390,
+      "x": 3760,
+      "y": 1224
+    },
+    "Address.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "6 Send to: wallet address",
+      "w": 390,
+      "x": 1410,
+      "y": 1224
+    },
+    "Analytics.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "12 Analytics",
+      "w": 390,
+      "x": 4230,
+      "y": 1224
+    },
+    "CashOut.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "15 Where to cash out",
+      "w": 390,
+      "x": 470,
+      "y": 2448
+    },
+    "Claim.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "14 Claim",
+      "w": 390,
+      "x": 0,
+      "y": 2448
+    },
+    "Connect.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "2 Connect wallet",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "Design-System.dc.html": {
+      "h": 3240,
+      "title": "Design system",
+      "w": 1200,
+      "x": 0,
+      "y": 5132
+    },
+    "Desktop-Analytics.dc.html": {
+      "expand": "fill",
+      "h": 1060,
+      "is_interactive": true,
+      "title": "Desktop: Analytics",
+      "w": 1440,
+      "x": 1520,
+      "y": 3672
+    },
+    "Desktop-Claim.dc.html": {
+      "expand": "fill",
+      "h": 820,
+      "is_interactive": true,
+      "title": "Desktop: Claim and cash out",
+      "w": 1440,
+      "x": 3040,
+      "y": 3672
+    },
+    "Desktop-Home.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "title": "Desktop: Home",
+      "w": 1440,
+      "x": 0,
+      "y": 3672
+    },
+    "Destination.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "16 Destination",
+      "w": 390,
+      "x": 940,
+      "y": 2448
+    },
+    "Home.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "3 Home",
+      "w": 390,
+      "x": 0,
+      "y": 1224
+    },
+    "Profile.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "13 Profile and language",
+      "w": 390,
+      "x": 4700,
+      "y": 1224
+    },
+    "Recipient.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "5 Send to: claim link",
+      "w": 390,
+      "x": 940,
+      "y": 1224
+    },
+    "Review.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "9 Review",
+      "w": 390,
+      "x": 2820,
+      "y": 1224
+    },
+    "Scan.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "7 Scan QR code",
+      "w": 390,
+      "x": 1880,
+      "y": 1224
+    },
+    "Send.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "8 Enter amount",
+      "w": 390,
+      "x": 2350,
+      "y": 1224
+    },
+    "SendToken.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "4 Send: choose token",
+      "w": 390,
+      "x": 470,
+      "y": 1224
+    },
+    "Share.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "10 Share claim link",
+      "w": 390,
+      "x": 3290,
+      "y": 1224
+    },
+    "Success.dc.html": {
+      "h": 844,
+      "title": "17 Money arrived",
+      "w": 390,
+      "x": 1410,
+      "y": 2448
+    },
+    "Welcome.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "title": "1 Welcome",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-14T10:20:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t0",
+    "t1",
+    "t2",
+    "t3",
+    "t4",
+    "n1",
+    "n2",
+    "n3"
+  ],
+  "notes": {
+    "n1": {
+      "fill": "orange",
+      "text": "Numbers and the promo are samples. In the app, rates and the exchange list come from CoinGecko through /api.",
+      "w": 320,
+      "x": 1880,
+      "y": 2448
+    },
+    "n2": {
+      "text": "Card and navbar style follow Nixtio, Mobile Banking App (Dribbble): yellow card in a white frame, white rows, mint background, floating nav with a center Send button.",
+      "w": 320,
+      "x": 940,
+      "y": 0
+    },
+    "n3": {
+      "text": "Send follows Phantom's order: token, recipient (scan or recent), amount, review.",
+      "w": 320,
+      "x": 5170,
+      "y": 1224
+    },
+    "t0": {
+      "kind": "title1",
+      "maxW": 860,
+      "text": "Sign in",
+      "w": 240,
+      "x": 0,
+      "y": -260
+    },
+    "t1": {
+      "kind": "title1",
+      "maxW": 5090,
+      "text": "Sender app",
+      "w": 240,
+      "x": 0,
+      "y": 964
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Recipient (no sign up)",
+      "w": 240,
+      "x": 0,
+      "y": 2188
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Desktop",
+      "w": 240,
+      "x": 0,
+      "y": 3412
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 1200,
+      "text": "Design system",
+      "w": 240,
+      "x": 0,
+      "y": 4872
+    }
+  },
+  "order": [
+    "Welcome.dc.html",
+    "Connect.dc.html",
+    "Home.dc.html",
+    "SendToken.dc.html",
+    "Recipient.dc.html",
+    "Address.dc.html",
+    "Scan.dc.html",
+    "Send.dc.html",
+    "Review.dc.html",
+    "Share.dc.html",
+    "Activity.dc.html",
+    "Analytics.dc.html",
+    "Profile.dc.html",
+    "Claim.dc.html",
+    "CashOut.dc.html",
+    "Destination.dc.html",
+    "Success.dc.html",
+    "Desktop-Home.dc.html",
+    "Desktop-Analytics.dc.html",
+    "Desktop-Claim.dc.html",
+    "Design-System.dc.html"
+  ],
+  "pages": [],
+  "title": "Desain Kirpul"
+}

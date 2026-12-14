@@ -1,0 +1,63 @@
+{
+  "name": "USDC",
+  "tickers": [
+    {
+      "base": "USDC", "target": "USDT",
+      "market": { "name": "Binance", "identifier": "binance", "has_trading_incentive": false },
+      "last": 1.0001, "volume": 512345678.12,
+      "converted_last": { "btc": 0.0000101, "eth": 0.00028, "usd": 1.0001 },
+      "converted_volume": { "btc": 5174.2, "eth": 143456.1, "usd": 512396912.3 },
+      "trust_score": "green", "bid_ask_spread_percentage": 0.010001,
+      "timestamp": "2026-12-14T08:01:12+00:00", "last_traded_at": "2026-12-14T08:01:12+00:00",
+      "last_fetch_at": "2026-12-14T08:02:00+00:00", "is_anomaly": false, "is_stale": false,
+      "trade_url": "https://www.binance.com/en/trade/USDC_USDT", "token_info_url": null,
+      "coin_id": "usd-coin", "target_coin_id": "tether"
+    },
+    {
+      "base": "USDC", "target": "IDR",
+      "market": { "name": "Indodax", "identifier": "indodax", "has_trading_incentive": false },
+      "last": 16180, "volume": 123456.7,
+      "converted_last": { "btc": 0.0000101, "eth": 0.00028, "usd": 0.998 },
+      "converted_volume": { "btc": 1.24, "eth": 34.5, "usd": 123210.3 },
+      "trust_score": "green", "bid_ask_spread_percentage": 0.4012,
+      "timestamp": "2026-12-14T08:00:00+00:00", "last_traded_at": "2026-12-14T08:00:00+00:00",
+      "last_fetch_at": "2026-12-14T08:02:00+00:00", "is_anomaly": false, "is_stale": false,
+      "trade_url": "https://indodax.com/market/USDCIDR", "token_info_url": null,
+      "coin_id": "usd-coin"
+    },
+    {
+      "base": "USDC", "target": "IDR",
+      "market": { "name": "Tokocrypto", "identifier": "toko_crypto", "has_trading_incentive": false },
+      "last": 16195, "volume": 45678.9,
+      "converted_last": { "usd": 0.999 },
+      "converted_volume": { "usd": 45633.2 },
+      "trust_score": "yellow", "bid_ask_spread_percentage": 0.62,
+      "timestamp": "2026-12-14T07:58:30+00:00", "last_traded_at": "2026-12-14T07:58:30.512+00:00",
+      "last_fetch_at": "2026-12-14T08:02:00+00:00", "is_anomaly": false, "is_stale": false,
+      "trade_url": "https://www.tokocrypto.com/trade/USDC_IDR", "token_info_url": null,
+      "coin_id": "usd-coin"
+    },
+    {
+      "base": "USDC", "target": "IDR",
+      "market": { "name": "Pasar Kecil", "identifier": "pasar_kecil", "has_trading_incentive": false },
+      "last": 16195, "volume": 800.0,
+      "converted_last": { "usd": 0.999 },
+      "converted_volume": { "usd": 799.2 },
+      "trust_score": "green", "bid_ask_spread_percentage": null,
+      "timestamp": "2026-12-14T07:40:00+00:00", "last_traded_at": "2026-12-14T07:40:00+00:00",
+      "last_fetch_at": "2026-12-14T08:02:00+00:00", "is_anomaly": false, "is_stale": false,
+      "trade_url": null, "token_info_url": null, "coin_id": "usd-coin"
+    },
+    {
+      "base": "USDC", "target": "IDR",
+      "market": { "name": "Bursa Basi", "identifier": "bursa_basi", "has_trading_incentive": false },
+      "last": 17000, "volume": 10.0,
+      "converted_last": { "usd": 1.05 },
+      "converted_volume": { "usd": 10.5 },
+      "trust_score": "red", "bid_ask_spread_percentage": 3.2,
+      "timestamp": "2026-12-10T01:00:00+00:00", "last_traded_at": "2026-12-10T01:00:00+00:00",
+      "last_fetch_at": "2026-12-14T08:02:00+00:00", "is_anomaly": false, "is_stale": true,
+      "trade_url": null, "token_info_url": null, "coin_id": "usd-coin"
+    }
+  ]
+}
