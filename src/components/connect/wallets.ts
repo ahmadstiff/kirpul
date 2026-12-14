@@ -1,6 +1,6 @@
 import { WalletReadyState } from '@solana/wallet-adapter-base'
 
-/** Wallet yang ditawarkan di layar Connect. Logo huruf sesuai desain. */
+/** Wallet yang ditawarkan di layar Connect. Huruf dipakai bila adapter tidak menyediakan logo. */
 export type WalletOption = {
   name: 'Phantom' | 'Solflare' | 'Backpack'
   letter: string
@@ -22,6 +22,12 @@ export const isInstalled = (s: WalletReadyState | undefined) => s === WalletRead
 /** Bisa dihubungkan sekarang (terpasang, atau bisa dimuat lewat web seperti Solflare). */
 export const isConnectable = (s: WalletReadyState | undefined) =>
   s === WalletReadyState.Installed || s === WalletReadyState.Loadable
+
+// The icon is supplied by a browser extension, so only inline images are accepted.
+export function walletIcon(adapter: { icon?: unknown } | undefined): string | undefined {
+  const icon = adapter?.icon
+  return typeof icon === 'string' && icon.startsWith('data:image/') ? icon : undefined
+}
 
 /** Jenis gagal connect: pengguna menolak/menutup, atau masalah lain. */
 export function classifyConnectError(e: unknown): 'rejected' | 'failed' {
