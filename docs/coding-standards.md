@@ -68,13 +68,12 @@ Stop at the first step that works:
 4. Does an installed dependency do it? Use it rather than adding another.
 5. Only then, write the minimum code that works.
 
-Use SOLID where it helps a reader or a test. No interface with one implementation, no factory for one product, no scaffolding "for later". If a shortcut has a known limit, mark it with a `// ponytail:` comment that names the limit and the upgrade path.
+Use SOLID where it helps a reader or a test. No interface with one implementation, no factory for one product, no scaffolding "for later". No tool-specific markers in comments.
 
 ## 4. Product
 
 **4.1 Prices carry CoinGecko attribution.** `review-only`
 Every screen that shows a price or a rupiah value renders `<CoinGeckoFooter />` (or links the `attribution` next to the data). This is a hackathon requirement.
-Known gap: Activity, Share claim link, and the mobile Home with no transfers show rupiah without it.
 
 **4.2 Devnet is stated.** `review-only`
 The UI and README say that funds are devnet and prices are live CoinGecko data.
