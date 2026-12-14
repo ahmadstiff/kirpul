@@ -39,19 +39,19 @@ describe('safeNext', () => {
 })
 
 describe('walletIcon', () => {
-  describe('positive', () => {
+  describe('positive cases', () => {
     it('returns a data:image icon', () => {
       const icon = 'data:image/svg+xml;base64,PHN2Zy8+'
       expect(walletIcon({ icon })).toBe(icon)
     })
   })
-  describe('negative', () => {
+  describe('negative cases', () => {
     it.each(['javascript:alert(1)', 'https://evil.example/logo.png', 'data:text/html,<script></script>'])(
       'rejects %s',
       (icon) => expect(walletIcon({ icon })).toBeUndefined(),
     )
   })
-  describe('edge', () => {
+  describe('edge cases', () => {
     it('returns nothing for a missing wallet or icon', () => {
       expect(walletIcon(undefined)).toBeUndefined()
       expect(walletIcon({})).toBeUndefined()
