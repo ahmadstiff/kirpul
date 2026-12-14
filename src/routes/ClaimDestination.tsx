@@ -10,7 +10,7 @@ import { QrScanSheet } from '../components/claim/QrScanSheet'
 import { useClaimContext } from '../components/claim/useClaimContext'
 import { Icon } from '../components/Icon'
 import { TxProgress } from '../components/TxProgress'
-import { Button, cx, LinkButton, Seg, Skeleton, TopBar } from '../components/ui'
+import { Button, CoinGeckoFooter, cx, LinkButton, Seg, Skeleton, TopBar } from '../components/ui'
 import { useClaim } from '../hooks/useClaim'
 import { claimDestDict } from '../i18n/claimFlow'
 import { claimErrorDict } from '../i18n/claimErrors'
@@ -247,6 +247,7 @@ export default function ClaimDestination() {
             <p className="m-0 mt-3 text-center text-xs text-muted">{t('fee')}</p>
           </>
         )}
+        <CoinGeckoFooter className="lg:text-left" />
       </div>
 
       {scanning && <QrScanSheet onClose={closeScan} onResult={onScan} />}
