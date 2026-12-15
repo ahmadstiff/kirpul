@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { parseLocalNumber, toBase, shortAddress } from './format'
+import { formatLocal, parseLocalNumber, shortAddress, toBase } from './format'
 
 describe('parseLocalNumber', () => {
   it('reads dot and comma decimals', () => {
@@ -29,5 +29,29 @@ describe('toBase', () => {
 describe('shortAddress', () => {
   it('shortens', () => {
     expect(shortAddress('7xKpAAAABBBBCCCC9f2A')).toBe('7xKp…9f2A')
+  })
+})
+
+describe('formatLocal', () => {
+  describe('positive cases', () => {
+    it('keeps two decimals for SGD', () => {
+      expect(formatLocal(1.3, 'SGD')).toBe('SGD 1.30')
+    })
+  })
+
+  describe('negative cases', () => {
+    it('shows no decimals for KRW', () => {
+      expect(formatLocal(1338.45, 'KRW')).toBe('KRW 1,338')
+    })
+  })
+
+  describe('edge cases', () => {
+    it('pads a whole amount', () => {
+      expect(formatLocal(500, 'HKD')).toBe('HKD 500.00')
+    })
+
+    it('formats zero', () => {
+      expect(formatLocal(0, 'USD')).toBe('USD 0.00')
+    })
   })
 })
