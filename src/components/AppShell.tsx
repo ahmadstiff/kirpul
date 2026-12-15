@@ -7,10 +7,10 @@ import { Sidebar } from './Sidebar'
 import { cx } from './ui'
 
 /**
- * Tiga varian layout:
- * - app: bottom nav mengambang (mobile) + sidebar (desktop). Home, Activity, Analytics, Profile.
- * - flow: tanpa bottom nav di mobile, sidebar di desktop, isi selebar 480. Connect dan alur Send.
- * - bare: tanpa nav sama sekali. Welcome, halaman klaim (penerima tanpa akun).
+ * Three layouts:
+ * - app: floating bottom nav (mobile) + sidebar (desktop). Home, Activity, Analytics, Profile.
+ * - flow: no bottom nav on mobile, sidebar on desktop, 480px content. Connect and the Send flow.
+ * - bare: no navigation. Welcome and the recipient claim pages.
  */
 export function AppShell({ bare = false }: { bare?: boolean }) {
   const shell = shellOf(useMatches())
@@ -19,7 +19,7 @@ export function AppShell({ bare = false }: { bare?: boolean }) {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
-  // Layout effect: harus selesai sebelum view transition memotret halaman baru.
+  // Must run before the view transition snapshots the new page.
   useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])

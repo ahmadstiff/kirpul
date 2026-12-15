@@ -95,11 +95,11 @@
   border-radius: 12px;
 }
 
-/* Transisi antar halaman (<ViewTransition default="page"> di AppShell). */
+/* Route transitions (<ViewTransition default="page"> in AppShell). */
 ::view-transition-group(.page) {
   animation: none;
 }
-/* Ukuran asli: lebar app dan flow berbeda di desktop, snapshot jangan diregangkan. */
+/* app and flow differ in width on desktop: keep snapshots at their real size. */
 ::view-transition-old(.page),
 ::view-transition-new(.page) {
   height: 100%;
@@ -117,7 +117,7 @@
 ::view-transition-new(*) {
   animation-duration: 240ms;
 }
-/* Tetap di atas snapshot halaman yang lewat di belakangnya. */
+/* Keep the bottom nav above the page snapshots passing behind it. */
 ::view-transition-group(bottom-nav) {
   z-index: 1;
 }

@@ -9,10 +9,10 @@ const page = (load: () => Promise<{ default: React.ComponentType }>) => async ()
 const flow = { shell: 'flow' }
 
 /**
- * Tiga varian shell (app dan flow berbagi satu layout route, dipilih lewat `handle`):
- * - app: sidebar desktop + bottom nav mobile (Home, Activity, Analytics, Profile)
- * - flow: sidebar desktop, tanpa bottom nav (alur Send, Connect)
- * - bare: layar penuh tanpa navigasi (Welcome, alur klaim penerima)
+ * Three shells. app and flow share one layout route (picked by `handle`) so the sidebar never remounts:
+ * - app: desktop sidebar + mobile bottom nav (Home, Activity, Analytics, Profile)
+ * - flow: desktop sidebar, no bottom nav (Connect, Send flow)
+ * - bare: full screen, no navigation (Welcome, recipient claim flow)
  */
 export const router = createBrowserRouter([
   {

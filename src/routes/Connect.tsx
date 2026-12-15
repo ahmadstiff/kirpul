@@ -23,7 +23,7 @@ export default function Connect() {
   const markSeen = useOnboarding((s) => s.markSeen)
   const { connectTo, entryOf, pending, error, connected } = useConnectWallet()
 
-  // Chunk Home diambil lebih awal supaya pindah halaman setelah terhubung tidak menunggu unduhan.
+  // Fetch the Home chunk early so the redirect after connecting does not wait on a download.
   useEffect(() => {
     void import('./Home')
   }, [])
