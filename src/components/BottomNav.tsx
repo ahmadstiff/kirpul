@@ -19,7 +19,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label={t('navMain')}
-      className="fixed inset-x-4 bottom-4 z-30 mx-auto flex h-[72px] max-w-[448px] items-center justify-between rounded-[28px] bg-white/92 px-2.5 shadow-nav backdrop-blur lg:hidden"
+      className="fixed inset-x-4 bottom-4 z-30 mx-auto flex h-[72px] max-w-[448px] items-center justify-between rounded-[28px] bg-white/92 px-2.5 shadow-nav backdrop-blur [view-transition-name:bottom-nav] lg:hidden"
       style={{ bottom: 'max(16px, env(safe-area-inset-bottom))' }}
     >
       {NAV_ITEMS.map((it) =>

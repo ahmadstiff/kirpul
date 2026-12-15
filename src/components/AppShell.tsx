@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useLayoutEffect, ViewTransition } from 'react'
 import { Outlet, useLocation, useMatches } from 'react-router'
 import { useLang } from '../lib/i18n'
 import { shellOf } from '../lib/shell'
@@ -19,29 +19,34 @@ export function AppShell({ bare = false }: { bare?: boolean }) {
   useEffect(() => {
     document.documentElement.lang = lang
   }, [lang])
-  useEffect(() => {
+  // Layout effect: harus selesai sebelum view transition memotret halaman baru.
+  useLayoutEffect(() => {
     window.scrollTo(0, 0)
   }, [pathname])
 
   if (bare) {
     return (
-      <div className="min-h-dvh">
-        <Outlet />
-      </div>
+      <ViewTransition default="page">
+        <div className="min-h-dvh">
+          <Outlet />
+        </div>
+      </ViewTransition>
     )
   }
   return (
     <div className="min-h-dvh">
       <div className="mx-auto flex max-w-desktop items-start gap-10 lg:px-10 lg:pt-6 lg:pb-14">
         <Sidebar />
-        <main
-          className={cx(
-            'mx-auto flex min-h-dvh w-full min-w-0 flex-col px-5 pt-3 lg:min-h-0 lg:px-0 lg:pt-2',
-            shell === 'app' ? 'max-w-mobile pb-[112px] lg:max-w-none lg:pb-0' : 'max-w-mobile pb-6 lg:max-w-[480px]',
-          )}
-        >
-          <Outlet />
-        </main>
+        <ViewTransition default="page">
+          <main
+            className={cx(
+              'mx-auto flex min-h-dvh w-full min-w-0 flex-col px-5 pt-3 lg:min-h-0 lg:px-0 lg:pt-2',
+              shell === 'app' ? 'max-w-mobile pb-[112px] lg:max-w-none lg:pb-0' : 'max-w-mobile pb-6 lg:max-w-[480px]',
+            )}
+          >
+            <Outlet />
+          </main>
+        </ViewTransition>
       </div>
       {shell === 'app' && <BottomNav />}
     </div>
