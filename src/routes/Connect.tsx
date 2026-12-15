@@ -23,6 +23,11 @@ export default function Connect() {
   const markSeen = useOnboarding((s) => s.markSeen)
   const { connectTo, entryOf, pending, error, connected } = useConnectWallet()
 
+  // Chunk Home diambil lebih awal supaya pindah halaman setelah terhubung tidak menunggu unduhan.
+  useEffect(() => {
+    void import('./Home')
+  }, [])
+
   useEffect(() => {
     if (connected && publicKey) {
       markSeen()
