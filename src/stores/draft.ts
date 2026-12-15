@@ -26,10 +26,9 @@ export const originName = (currency: Currency, lang: Lang) => ORIGIN_BY_CURRENCY
 type DraftFields = {
   token: TokenSymbol
   mode: SendMode
-  /** Mode link: nominal dalam mata uang lokal. */
+  /** Mode link: mata uang lokal untuk tampilan nilai setara. */
   currency: Currency
-  localInput: string
-  /** Mode alamat: nominal token langsung. */
+  /** Nominal dalam token (USDC/USDT), kedua mode. */
   tokenInput: string
   recipientName: string
   senderName: string
@@ -49,7 +48,6 @@ const initial: DraftFields = {
   token: 'USDC',
   mode: 'link',
   currency: 'HKD',
-  localInput: '',
   tokenInput: '',
   recipientName: '',
   senderName: '',

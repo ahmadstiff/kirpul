@@ -4,7 +4,7 @@ import {
   amountIssue,
   baseToInput,
   isValidAddress,
-  maxLocalFor,
+  localEquivalent,
   parseSolanaInput,
   sanitizeAmountInput,
   toPublicKey,
@@ -79,19 +79,39 @@ describe('amountIssue', () => {
   })
 })
 
-describe('baseToInput dan maxLocalFor', () => {
+describe('baseToInput dan localEquivalent', () => {
   it('base unit ke teks', () => {
     expect(baseToInput(1_500_000n)).toBe('1.5')
     expect(baseToInput(100_000_000n)).toBe('100')
     expect(baseToInput(1n)).toBe('0.000001')
     expect(baseToInput(0n)).toBe('0')
   })
+})
 
-  it('nominal lokal maksimum tidak melebihi saldo', () => {
-    const rate = 7.8123
-    const local = maxLocalFor(12.34, rate)
-    expect(local / rate).toBeLessThanOrEqual(12.34)
-    expect(maxLocalFor(0, rate)).toBe(0)
-    expect(maxLocalFor(5, 0)).toBe(0)
+describe('localEquivalent', () => {
+  describe('positive cases', () => {
+    it('converts a token amount at the local price', () => {
+      expect(localEquivalent(1, 1.3)).toBe(1.3)
+      expect(localEquivalent(10, 7.8)).toBe(78)
+    })
+  })
+
+  describe('negative cases', () => {
+    it('is 0 for a zero or invalid price', () => {
+      expect(localEquivalent(5, 0)).toBe(0)
+      expect(localEquivalent(5, Number.NaN)).toBe(0)
+    })
+
+    it('is 0 for an empty or negative amount', () => {
+      expect(localEquivalent(0, 7.8)).toBe(0)
+      expect(localEquivalent(-1, 7.8)).toBe(0)
+    })
+  })
+
+  describe('edge cases', () => {
+    it('rounds down to 2 decimals', () => {
+      expect(localEquivalent(1, 1.239)).toBe(1.23)
+      expect(localEquivalent(0.01, 1.3)).toBe(0.01)
+    })
   })
 })

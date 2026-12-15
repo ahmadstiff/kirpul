@@ -4,12 +4,12 @@ import { useTokenBalances } from '../../hooks/useTokenBalances'
 import { env } from '../../lib/env'
 import { fromBase, parseLocalNumber, toBase } from '../../lib/format'
 import { useDraft } from '../../stores/draft'
-import { amountIssue, isValidAddress } from './sendLogic'
+import { amountIssue, isValidAddress, localEquivalent } from './sendLogic'
 
 /**
  * Nominal kiriman dari draft, dipakai layar Amount dan Review.
- * Mode link: ketikan dalam mata uang lokal, dikonversi lokal -> USDC/USDT (1:1) -> IDR.
- * Mode alamat: ketikan langsung dalam token, perkiraan IDR dari harga USDC.
+ * Kedua mode: ketikan langsung dalam token (USDC/USDT), perkiraan IDR dari harga USDC.
+ * Mode link: mata uang lokal pilihan hanya tampilan (nilai setara dan riwayat).
  */
 export function useSendAmount() {
   const d = useDraft()
@@ -17,10 +17,10 @@ export function useSendAmount() {
   const { byToken } = useTokenBalances()
   const balance = byToken[d.token]
   const isLink = d.mode === 'link'
-  const quote = useQuote(isLink ? d.currency : 'USD', isLink ? d.localInput : '')
+  const quote = useQuote(isLink ? d.currency : 'USD', '')
 
-  const tokenUi = isLink ? quote.usdc : Math.floor(parseLocalNumber(d.tokenInput) * 100) / 100
-  const amountBase = isLink ? quote.amountBase : toBase(tokenUi)
+  const tokenUi = Math.floor(parseLocalNumber(d.tokenInput) * 100) / 100
+  const amountBase = toBase(tokenUi)
   const rateIdr = quote.rateIdr
   const idr = tokenUi * rateIdr
   const issue = amountIssue({ amountBase, balanceBase: balance.base, maxBase: env.maxAmountBase })
@@ -39,7 +39,7 @@ export function useSendAmount() {
     amountBase,
     rateIdr,
     idr,
-    localAmount: isLink ? quote.local : tokenUi,
+    localAmount: isLink ? localEquivalent(tokenUi, quote.prices.data?.usdcInLocal ?? 0) : tokenUi,
     issue,
     hasRecipient,
     maxUi: fromBase(env.maxAmountBase),

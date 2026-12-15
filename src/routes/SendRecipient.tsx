@@ -100,7 +100,7 @@ export default function SendRecipient() {
           <Chips
             label={t('from')}
             value={d.currency}
-            onChange={(currency) => set({ currency, localInput: '' })}
+            onChange={(currency) => set({ currency })}
             items={CURRENCIES.map((c) => ({ value: c, label: c }))}
           />
           <p className="m-0 text-[13px] text-muted">

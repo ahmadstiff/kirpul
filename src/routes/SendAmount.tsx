@@ -1,17 +1,17 @@
 import { Navigate, useNavigate } from 'react-router'
 import { Icon } from '../components/Icon'
-import { amountWidthCh, baseToInput, maxLocalFor, sanitizeAmountInput } from '../components/send/sendLogic'
+import { amountWidthCh, baseToInput, sanitizeAmountInput } from '../components/send/sendLogic'
 import { ConnectPrompt } from '../components/send/SendParts'
 import { useSendAmount } from '../components/send/useSendAmount'
 import { TokenSelect } from '../components/TokenSelect'
 import { Button, CoinGeckoFooter, cx, ErrorState, Skeleton, TopBar } from '../components/ui'
 import { common } from '../i18n/common'
 import { sendConfirmDict, sendDict } from '../i18n/send'
-import { formatAmount, formatPct, formatRp, formatToken, shortAddress } from '../lib/format'
+import { formatAmount, formatLocal, formatPct, formatRp, formatToken, shortAddress } from '../lib/format'
 import { env } from '../lib/env'
 import { useT } from '../lib/i18n'
 
-/** Langkah 3: nominal. Mode link dalam mata uang lokal, mode alamat langsung dalam token. */
+/** Langkah 3: nominal dalam token. Di mode link, mata uang lokal hanya tampil sebagai nilai setara. */
 export default function SendAmount() {
   const t = useT(sendConfirmDict)
   const ts = useT(sendDict)
@@ -24,26 +24,20 @@ export default function SendAmount() {
   if (!a.hasRecipient) return <Navigate to={back} replace />
 
   const name = a.recipientLabel || (isLink ? tc('noName') : shortAddress(d.address))
-  const input = isLink ? d.localInput : d.tokenInput
-  const unit = isLink ? d.currency : d.token
+  const input = d.tokenInput
   const pricesReady = !!prices.data
   const delta = quote.deltaPct
 
   const setInput = (raw: string) => {
     const v = sanitizeAmountInput(raw, 2)
-    d.set(isLink ? { localInput: v } : { tokenInput: v })
+    d.set({ tokenInput: v })
   }
 
   const setMax = () => {
     const capBase = balance.base < env.maxAmountBase ? balance.base : env.maxAmountBase
     // Bulatkan ke bawah 2 desimal (0.01 token = 10_000 base unit).
     const cap2 = (capBase / 10_000n) * 10_000n
-    if (isLink) {
-      const local = maxLocalFor(Number(cap2) / 1e6, prices.data?.usdcInLocal ?? 0)
-      d.set({ localInput: local > 0 ? String(local) : '' })
-    } else {
-      d.set({ tokenInput: cap2 > 0n ? baseToInput(cap2) : '' })
-    }
+    d.set({ tokenInput: cap2 > 0n ? baseToInput(cap2) : '' })
   }
 
   const error =
@@ -81,7 +75,7 @@ export default function SendAmount() {
 
       <div className="mt-[22px] flex-none text-center">
         <label htmlFor="amount" className="sr-only">
-          {isLink ? t('amountIn', { cur: d.currency }) : t('amountToken', { token: d.token })}
+          {t('amountToken', { token: d.token })}
         </label>
         <div className="flex items-baseline justify-center gap-2">
           <input
@@ -97,13 +91,13 @@ export default function SendAmount() {
             style={{ width: `${amountWidthCh(input)}ch` }}
             className="num max-w-[70vw] min-w-[1ch] border-0 bg-transparent p-0 text-center text-[56px] leading-[1.05] font-bold tracking-[-0.045em] text-ink outline-none placeholder:text-ink/25"
           />
-          <span className="text-xl font-bold text-muted">{unit}</span>
+          <span className="text-xl font-bold text-muted">{d.token}</span>
         </div>
 
         <div id="amount-help" className="mt-2.5 flex flex-col items-center gap-2" aria-live="polite">
           {isLink && (
             <span className="num text-sm font-semibold text-ink-2">
-              {pricesReady ? t('youSend', { amount: formatToken(a.tokenUi, d.token) }) : <Skeleton w={120} h={14} />}
+              {pricesReady ? `≈ ${formatLocal(a.localAmount, d.currency)}` : <Skeleton w={120} h={14} />}
             </span>
           )}
           <span className="flex items-center gap-2.5">
@@ -118,7 +112,7 @@ export default function SendAmount() {
             <button
               type="button"
               onClick={setMax}
-              disabled={balance.isLoading || balance.base === 0n || (isLink && !pricesReady)}
+              disabled={balance.isLoading || balance.base === 0n}
               className="h-[26px] rounded-full border-0 bg-yel px-2.5 text-xs font-bold text-ink shadow-soft disabled:opacity-50"
             >
               {t('max')}

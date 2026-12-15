@@ -84,10 +84,10 @@ export function baseToInput(base: bigint, decimals = 6): string {
 }
 
 /**
- * Nominal lokal terbesar yang tetap muat di saldo token, dibulatkan ke bawah 2 desimal.
+ * Nilai token dalam mata uang lokal, dibulatkan ke bawah 2 desimal.
  * usdcInLocal = harga 1 USDC dalam mata uang lokal.
  */
-export function maxLocalFor(tokenUi: number, usdcInLocal: number): number {
+export function localEquivalent(tokenUi: number, usdcInLocal: number): number {
   if (!(tokenUi > 0) || !(usdcInLocal > 0)) return 0
   return Math.floor(tokenUi * usdcInLocal * 100) / 100
 }
