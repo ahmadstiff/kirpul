@@ -38,7 +38,7 @@ export default function Connect() {
   return (
     <div className="flex grow flex-col">
       {/* Dibuka langsung tanpa riwayat di app: kembali ke Welcome. */}
-      <TopBar back={location.key === 'default' ? '/welcome' : true} right={<LangSwitch />} />
+      <TopBar back={location.key === 'default' ? '/welcome' : true} right={<LangSwitch className="lg:hidden" />} />
       <ConnectArt mark={<LogoMark size={26} />} />
       <PageTitle className="mt-3 text-[28px]">{t('title')}</PageTitle>
       <Sub>{t('sub')}</Sub>

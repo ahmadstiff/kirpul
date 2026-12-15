@@ -9,7 +9,7 @@ import { cx } from './ui'
 /**
  * Three layouts:
  * - app: floating bottom nav (mobile) + sidebar (desktop). Home, Activity, Analytics, Profile.
- * - flow: no bottom nav on mobile, sidebar on desktop, 480px content. Connect and the Send flow.
+ * - flow: no bottom nav on mobile; sidebar and a centered panel with 480px content on desktop. Connect and the Send flow.
  * - bare: no navigation. Welcome and the recipient claim pages.
  */
 export function AppShell({ bare = false }: { bare?: boolean }) {
@@ -35,13 +35,15 @@ export function AppShell({ bare = false }: { bare?: boolean }) {
   }
   return (
     <div className="min-h-dvh">
-      <div className="mx-auto flex max-w-desktop items-start gap-10 lg:px-10 lg:pt-6 lg:pb-14">
+      <div className="flex items-start lg:gap-6 lg:p-6">
         <Sidebar />
         <ViewTransition default="page">
           <main
             className={cx(
-              'mx-auto flex min-h-dvh w-full min-w-0 flex-col px-5 pt-3 lg:min-h-0 lg:px-0 lg:pt-2',
-              shell === 'app' ? 'max-w-mobile pb-[112px] lg:max-w-none lg:pb-0' : 'max-w-mobile pb-6 lg:max-w-[480px]',
+              'mx-auto flex min-h-dvh w-full min-w-0 flex-col px-5 pt-3 lg:min-h-0',
+              shell === 'app'
+                ? 'max-w-mobile pb-[112px] lg:max-w-desktop lg:px-0 lg:pt-2 lg:pb-0'
+                : 'max-w-mobile pb-6 lg:max-w-[544px] lg:rounded-frame lg:bg-white/55 lg:p-8 lg:shadow-soft',
             )}
           >
             <Outlet />

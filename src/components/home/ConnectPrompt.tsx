@@ -10,7 +10,7 @@ export function ConnectPrompt() {
   const t = useT(home)
   const tc = useT(common)
   return (
-    <div className="flex-none rounded-frame bg-surface p-2 shadow-soft">
+    <div className="flex-none rounded-frame bg-surface p-2 shadow-soft lg:self-start">
       <div className="relative overflow-hidden rounded-card bg-yel px-5 pt-6 pb-5 text-center">
         <AccentRings opacity={0.22} />
         <div className="relative flex flex-col items-center">
