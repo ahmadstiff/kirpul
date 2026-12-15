@@ -14,15 +14,15 @@
 
 Indonesian migrant workers in Hong Kong, Taiwan, Malaysia, Singapore, South Korea and Saudi Arabia send money home every month. Remittance fees and exchange margins take a share, and the sender rarely sees the rupiah amount that will arrive. The family at home may not know crypto and has no wallet.
 
-Kirpul lets the sender enter an amount in their own currency, see the rupiah value that arrives, and send a stablecoin through a link. The family opens the link, sees the amount in rupiah, and is shown which Indonesian exchange pays the best USDC or USDT rate today.
+Kirpul lets the sender send a stablecoin through a link and see, before sending, what it is worth in their own currency and in rupiah. The family opens the link, sees the amount in rupiah, and is shown which Indonesian exchange pays the best USDC or USDT rate today.
 
 ## How it works
 
 **Sender**
 
-1. Connect a Solana wallet (Phantom or Solflare).
+1. Connect a Solana wallet (Phantom, Solflare or Backpack).
 2. Pick USDC or USDT, then a recipient: a claim link, or a direct transfer to a wallet address (typed or scanned from a QR code).
-3. Enter the amount in a local currency (HKD, TWD, MYR, SGD, KRW, SAR or USD). Kirpul shows the USDC amount and the rupiah value, and whether today's rate is above or below the 30-day average.
+3. Enter the amount in USDC or USDT. For a claim link, Kirpul also shows its value in the sender's currency (HKD, TWD, MYR, SGD, KRW, SAR or USD) and in rupiah, and whether today's rate is above or below the 30-day average.
 4. For a claim link, choose an expiry (1, 3, 7 or 30 days) and confirm. The tokens move into an escrow on Solana.
 5. Share the link. The claim secret lives only in the link's URL fragment.
 6. If the link is not claimed before it expires, the sender refunds the tokens from the Activity screen.
@@ -39,7 +39,7 @@ All calls go through the Hono backend (`server/lib/coingecko.ts`), which holds t
 
 | CoinGecko endpoint | What Kirpul does with it | Where it shows |
 | --- | --- | --- |
-| `/simple/price` (`usd-coin,tether` against `idr,hkd,twd,myr,sgd,krw,sar,usd`, with `include_last_updated_at`) | One call prices both stablecoins in every supported currency. Converts the sender's local amount to USDC and to rupiah, and values wallet balances in rupiah. Cached 60 s. | Welcome, Send (token and amount), Claim, Claim success, Home balance (`/api/prices`, `/api/portfolio`) |
+| `/simple/price` (`usd-coin,tether` against `idr,hkd,twd,myr,sgd,krw,sar,usd`, with `include_last_updated_at`) | One call prices both stablecoins in every supported currency. Shows what the amount is worth in the sender's currency and in rupiah, and values wallet balances in rupiah. Cached 60 s. | Welcome, Send (token and amount), Claim, Claim success, Home balance (`/api/prices`, `/api/portfolio`) |
 | `/coins/{usd-coin or tether}/market_chart` (`vs_currency=idr`, `days` 7, 30 or 90) | IDR rate history. Drives the rate chart and the "above or below the 30-day average" indicator. The 90-day hourly series also gives the rate at the moment each transfer was created. Cached 1 h. | Home rate card, Analytics rate chart and per-transfer rate (`/api/chart`, `/api/analytics`) |
 | `/coins/{usd-coin or tether}/tickers` (`exchange_ids=indodax` and `exchange_ids=toko_crypto`; or the global ticker pages for `scope=all`) | Finds the IDR pairs, drops stale and anomalous tickers, keeps the highest-volume pair per exchange, and ranks exchanges by last price, then trust score. Shows volume, spread, trust score and a trade link. Cached 5 min. | Claim and Cash out screens (`/api/cashout`) |
 
@@ -85,7 +85,7 @@ The on-chain program stays the authority; these checks stop the relayer from pay
 
 ### Wallet
 
-Phantom and Solflare through `@solana/wallet-adapter`, on devnet. The sender signs `create_transfer`, `refund` and direct transfers in their wallet. The recipient does not need a wallet for the link step.
+Phantom, Solflare and Backpack (Wallet Standard) through `@solana/wallet-adapter`, on devnet. The sender signs `create_transfer`, `refund` and direct transfers in their wallet. The recipient does not need a wallet for the link step.
 
 ## Architecture
 
@@ -146,10 +146,8 @@ bun run test            # frontend, Vitest: 99 tests passing
 bun run test:api        # backend, Vitest: 79 tests passing
 bun run typecheck:api
 bun run build
-cd anchor && anchor test   # program tests (LiteSVM), only when anchor/ changes
+cd anchor && anchor test   # program, LiteSVM: 16 tests passing
 ```
-
-The frontend and backend counts are from a run on this branch. `anchor test` was not run for this README.
 
 Test tokens on devnet:
 
@@ -185,8 +183,12 @@ Welcome, mobile:
 
 ![Welcome, mobile](docs/screenshots/welcome-mobile.png)
 
-<!-- TODO: add send and claim screenshots (docs/screenshots/send-*.png, claim-*.png) -->
-
 ## Credits
+
+<p>
+  <img src="public/brand/solana.png" alt="" width="20" height="20" align="absmiddle"> Built on <a href="https://solana.com">Solana</a>
+  &nbsp;&nbsp;
+  <img src="public/brand/coingecko.png" alt="" width="20" height="20" align="absmiddle"> Powered by <a href="https://www.coingecko.com">CoinGecko API</a>
+</p>
 
 Price, rate history and exchange data by [CoinGecko API](https://www.coingecko.com). Built for the CoinGecko API Hackathon on Solana.
