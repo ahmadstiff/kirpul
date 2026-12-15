@@ -7,9 +7,9 @@ import { useDraft } from '../../stores/draft'
 import { amountIssue, isValidAddress, localEquivalent } from './sendLogic'
 
 /**
- * Nominal kiriman dari draft, dipakai layar Amount dan Review.
- * Kedua mode: ketikan langsung dalam token (USDC/USDT), perkiraan IDR dari harga USDC.
- * Mode link: mata uang lokal pilihan hanya tampilan (nilai setara dan riwayat).
+ * Send amount from the draft, used by the Amount and Review screens.
+ * Both modes take the amount in the token (USDC/USDT); the IDR estimate uses the USDC price.
+ * Link mode: the chosen local currency is display only (equivalent value and history).
  */
 export function useSendAmount() {
   const d = useDraft()

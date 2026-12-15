@@ -84,8 +84,8 @@ export function baseToInput(base: bigint, decimals = 6): string {
 }
 
 /**
- * Nilai token dalam mata uang lokal, dibulatkan ke bawah 2 desimal.
- * usdcInLocal = harga 1 USDC dalam mata uang lokal.
+ * Token amount in the local currency, rounded down to 2 decimals.
+ * usdcInLocal = price of 1 USDC in the local currency.
  */
 export function localEquivalent(tokenUi: number, usdcInLocal: number): number {
   if (!(tokenUi > 0) || !(usdcInLocal > 0)) return 0

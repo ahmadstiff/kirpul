@@ -11,7 +11,7 @@ import { formatAmount, formatLocal, formatPct, formatRp, formatToken, shortAddre
 import { env } from '../lib/env'
 import { useT } from '../lib/i18n'
 
-/** Langkah 3: nominal dalam token. Di mode link, mata uang lokal hanya tampil sebagai nilai setara. */
+/** Step 3: amount in the token. In link mode the local currency is shown only as an equivalent. */
 export default function SendAmount() {
   const t = useT(sendConfirmDict)
   const ts = useT(sendDict)
