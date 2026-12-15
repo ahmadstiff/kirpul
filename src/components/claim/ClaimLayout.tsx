@@ -1,5 +1,8 @@
 import type { ReactNode } from 'react'
+import { Link } from 'react-router'
 import { Logo } from '../Brand'
+import { common } from '../../i18n/common'
+import { useT } from '../../lib/i18n'
 import { cx, LangSwitch } from '../ui'
 
 /**
@@ -18,6 +21,7 @@ export function ClaimLayout({
   logoOnMobile?: boolean
   children: ReactNode
 }) {
+  const t = useT(common)
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-mobile flex-col px-5 pt-3 pb-[max(24px,env(safe-area-inset-bottom))] lg:max-w-desktop lg:px-10 lg:pt-0 lg:pb-16">
       <header
@@ -26,7 +30,9 @@ export function ClaimLayout({
           logoOnMobile ? 'flex' : 'hidden',
         )}
       >
-        <Logo size={28} />
+        <Link to="/" aria-label={t('navHome')} className="rounded-lg">
+          <Logo size={28} />
+        </Link>
         <LangSwitch />
       </header>
       <div className="flex flex-1 flex-col lg:grid lg:flex-none lg:grid-cols-[minmax(0,440px)_minmax(0,1fr)] lg:items-start lg:gap-14 lg:pt-10">

@@ -1,5 +1,5 @@
 import { useMemo } from 'react'
-import { useParams } from 'react-router'
+import { Link, useParams } from 'react-router'
 import { ClaimLayout, StepList } from '../components/claim/ClaimLayout'
 import { destinationLabel, whatsappShareUrl } from '../components/claim/claimLogic'
 import { SuccessArt } from '../components/claim/SuccessArt'
@@ -16,6 +16,9 @@ import { useClaimResult, useClaimStore } from '../stores/claim'
 
 const btn =
   'inline-flex h-14 w-full flex-none items-center justify-center gap-2.5 rounded-full px-[22px] text-base font-bold whitespace-nowrap no-underline'
+
+const openAppLink =
+  'inline-flex h-12 w-full items-center justify-center rounded-full text-[15px] font-bold text-ink-2 no-underline hover:bg-fog'
 
 /** /c/:pda/success. Hasil klaim dari claim store (signature, tujuan, exchange). */
 export default function ClaimSuccess() {
@@ -40,6 +43,9 @@ export default function ClaimSuccess() {
       <ClaimLayout>
         <div className="mt-6 lg:mx-auto lg:w-full lg:max-w-[480px]">
           <EmptyState icon="info" title={t('missingTitle')} body={t('missingBody')} />
+          <Link to="/" className={`mt-2.5 ${openAppLink}`}>
+            {t('openApp')}
+          </Link>
         </div>
       </ClaimLayout>
     )
@@ -99,6 +105,9 @@ export default function ClaimSuccess() {
             <Icon name="wa" size={20} stroke={2} />
             {sender ? t('thank', { name: sender }) : t('thankAnyone')}
           </a>
+          <Link to="/" className={openAppLink}>
+            {t('openApp')}
+          </Link>
         </div>
         <CoinGeckoFooter />
       </div>
