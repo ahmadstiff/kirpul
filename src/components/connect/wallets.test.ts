@@ -1,6 +1,6 @@
 import { WalletReadyState } from '@solana/wallet-adapter-base'
 import { describe, expect, it } from 'vitest'
-import { classifyConnectError, isConnectable, isInstalled, safeNext } from './wallets'
+import { classifyConnectError, isConnectable, isInstalled, safeNext, walletIcon } from './wallets'
 
 describe('status wallet', () => {
   it('Installed terdeteksi, Loadable bisa dihubungkan tapi tidak dianggap terpasang', () => {
@@ -35,5 +35,28 @@ describe('safeNext', () => {
     expect(safeNext('https://evil.example')).toBe('/')
     expect(safeNext('//evil.example')).toBe('/')
     expect(safeNext('/connect?next=/x')).toBe('/')
+  })
+})
+
+describe('walletIcon', () => {
+  describe('positive cases', () => {
+    it('returns a data:image icon', () => {
+      const icon = 'data:image/svg+xml;base64,PHN2Zy8+'
+      expect(walletIcon({ icon })).toBe(icon)
+    })
+  })
+  describe('negative cases', () => {
+    it.each(['javascript:alert(1)', 'https://evil.example/logo.png', 'data:text/html,<script></script>'])(
+      'rejects %s',
+      (icon) => expect(walletIcon({ icon })).toBeUndefined(),
+    )
+  })
+  describe('edge cases', () => {
+    it('returns nothing for a missing wallet or icon', () => {
+      expect(walletIcon(undefined)).toBeUndefined()
+      expect(walletIcon({})).toBeUndefined()
+      expect(walletIcon({ icon: '' })).toBeUndefined()
+      expect(walletIcon({ icon: 42 })).toBeUndefined()
+    })
   })
 })

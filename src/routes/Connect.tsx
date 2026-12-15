@@ -5,7 +5,7 @@ import { LogoMark } from '../components/Brand'
 import { ConnectArt } from '../components/connect/ConnectArt'
 import { useConnectWallet } from '../components/connect/useConnectWallet'
 import { WalletRow } from '../components/connect/WalletRow'
-import { isConnectable, isInstalled, safeNext, WALLET_OPTIONS } from '../components/connect/wallets'
+import { isConnectable, isInstalled, safeNext, WALLET_OPTIONS, walletIcon } from '../components/connect/wallets'
 import { Icon } from '../components/Icon'
 import { LangSwitch, PageTitle, Sub, TopBar } from '../components/ui'
 import { connect as dict } from '../i18n/connect'
@@ -40,11 +40,13 @@ export default function Connect() {
 
       <ul aria-label={t('wallets')} className="m-0 mt-6 flex list-none flex-col gap-2.5 p-0">
         {WALLET_OPTIONS.map((opt) => {
-          const state = entryOf(opt.name)?.readyState
+          const entry = entryOf(opt.name)
+          const state = entry?.readyState
           return (
             <li key={opt.name}>
               <WalletRow
                 opt={opt}
+                icon={walletIcon(entry?.adapter)}
                 installed={isInstalled(state)}
                 connectable={isConnectable(state)}
                 busy={pending === opt.name}

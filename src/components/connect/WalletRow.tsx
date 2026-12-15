@@ -7,7 +7,8 @@ import type { WalletOption } from './wallets'
 const rowCls =
   'flex h-16 w-full flex-none items-center gap-3.5 rounded-row border-0 bg-surface px-3.5 text-left text-ink no-underline shadow-soft disabled:opacity-60'
 
-function Tile({ opt }: { opt: WalletOption }) {
+function Tile({ opt, icon }: { opt: WalletOption; icon?: string }) {
+  if (icon) return <img src={icon} alt="" aria-hidden="true" className="size-10 flex-none rounded-xl" />
   return (
     <span
       aria-hidden="true"
@@ -22,6 +23,7 @@ function Tile({ opt }: { opt: WalletOption }) {
 /** Satu baris wallet. Terpasang/bisa dimuat: tombol connect. Belum ada: link ke situs resmi. */
 export function WalletRow({
   opt,
+  icon,
   installed,
   connectable,
   busy,
@@ -29,6 +31,7 @@ export function WalletRow({
   onConnect,
 }: {
   opt: WalletOption
+  icon?: string
   installed: boolean
   connectable: boolean
   busy: boolean
@@ -39,7 +42,7 @@ export function WalletRow({
   if (!connectable) {
     return (
       <a href={opt.site} target="_blank" rel="noopener noreferrer" className={rowCls} aria-describedby={`site-${opt.name}`}>
-        <Tile opt={opt} />
+        <Tile opt={opt} icon={icon} />
         <span className="flex-1 text-base font-bold">{opt.name}</span>
         <span id={`site-${opt.name}`} className="sr-only">
           {t('openSite', { site: opt.siteLabel })}
@@ -53,7 +56,7 @@ export function WalletRow({
   }
   return (
     <button type="button" onClick={onConnect} disabled={disabled} aria-busy={busy || undefined} className={cx(rowCls)}>
-      <Tile opt={opt} />
+      <Tile opt={opt} icon={icon} />
       <span className="flex-1 text-base font-bold">{opt.name}</span>
       {busy ? (
         <span className="flex items-center gap-2 text-[13px] font-semibold text-muted">
