@@ -4,7 +4,7 @@ use anchor_spl::{
     token::{self, CloseAccount, Mint, Token, TokenAccount, TransferChecked},
 };
 
-declare_id!("GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN");
+declare_id!("FEg5M4YFSTv49ReEYcy2pRhg4KvEAPugkZ18wui5w8gV");
 
 #[constant]
 pub const TRANSFER_SEED: &[u8] = b"transfer";
@@ -24,7 +24,7 @@ pub const USDC_DECIMALS: u8 = 6;
 pub const USDC_MINT: Pubkey = pubkey!("4zMMC9srt5Ri5X14GAgXhaHii3GnPAEERYPJgZJDncDU"); // USDC devnet Circle
 #[cfg(not(feature = "mainnet"))]
 #[constant]
-pub const USDT_MINT: Pubkey = pubkey!("9S3jmWL5sfXAM23sNApzkU2oZu2XCVwvhUkKxd8fjF1L"); // USDT uji Kirpul (devnet)
+pub const USDT_MINT: Pubkey = pubkey!("3htdmesY6qHBe129oo6NGvAPHdyVGg9GxkXJQKzSM8Na"); // Kirpul test USDT (devnet)
 #[cfg(feature = "mainnet")]
 #[constant]
 pub const USDC_MINT: Pubkey = pubkey!("EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");

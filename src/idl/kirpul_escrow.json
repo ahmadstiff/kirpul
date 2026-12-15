@@ -1,5 +1,5 @@
 {
-  "address": "GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN",
+  "address": "FEg5M4YFSTv49ReEYcy2pRhg4KvEAPugkZ18wui5w8gV",
   "metadata": {
     "name": "kirpul_escrow",
     "version": "0.1.0",
@@ -636,7 +636,7 @@
     {
       "name": "USDT_MINT",
       "type": "pubkey",
-      "value": "9S3jmWL5sfXAM23sNApzkU2oZu2XCVwvhUkKxd8fjF1L"
+      "value": "3htdmesY6qHBe129oo6NGvAPHdyVGg9GxkXJQKzSM8Na"
     }
   ]
 }

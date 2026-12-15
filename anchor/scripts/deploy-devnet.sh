@@ -4,8 +4,8 @@
 # Butuh: solana (Agave 4.1.x), anchor-cli 1.2.2, spl-token (ikut rilis Agave).
 # Semua kunci di .keys/ (gitignored, khusus devnet):
 #   deployer.json               wallet deploy, mint authority USDT uji
-#   kirpul_escrow-keypair.json  program id GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN
-#   usdt-mint.json              mint USDT uji 9S3jmWL5sfXAM23sNApzkU2oZu2XCVwvhUkKxd8fjF1L
+#   kirpul_escrow-keypair.json  program id FEg5M4YFSTv49ReEYcy2pRhg4KvEAPugkZ18wui5w8gV
+#   usdt-mint.json              Kirpul test USDT mint 3htdmesY6qHBe129oo6NGvAPHdyVGg9GxkXJQKzSM8Na
 # Kalau devnet menolak SBPF v3, build ulang dengan: ANCHOR_BUILD_SBF_ARCH=v0 bash scripts/deploy-devnet.sh
 set -euo pipefail
 cd "$(dirname "$0")/.."

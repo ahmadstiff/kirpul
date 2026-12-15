@@ -1,8 +1,8 @@
 /**
  * Klien program kirpul_escrow.
  *
- * src/idl/* adalah hasil `anchor build` (Anchor 1.2.2) untuk program
- * GyCPwKaKJKWot8RSYxexAj7ATS5iKNV7XCXqr9ZzcXjN. Setelah mengubah program, salin ulang:
+ * src/idl/* is the output of `anchor build` (Anchor 1.2.2) for program
+ * FEg5M4YFSTv49ReEYcy2pRhg4KvEAPugkZ18wui5w8gV. After changing the program, copy it again:
  *   bun run idl:copy
  * Program hanya menerima mint USDC_MINT dan USDT_MINT (konstanta di IDL); mint lain ditolak
  * MintNotAllowed (6008).
