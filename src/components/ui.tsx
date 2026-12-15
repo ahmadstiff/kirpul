@@ -330,14 +330,27 @@ export function ErrorState({ message, onRetry }: { message?: ReactNode; onRetry?
 }
 
 /* ---------- Footer data ---------- */
+function BrandLogo({ name }: { name: 'coingecko' | 'solana' }) {
+  return <img src={`/brand/${name}.png`} alt="" aria-hidden="true" width={14} height={14} decoding="async" className="size-3.5 flex-none rounded-full" />
+}
+
 export function CoinGeckoFooter({ extra = true, align = 'center', className }: { extra?: boolean; align?: 'center' | 'left'; className?: string }) {
   const t = useT(common)
   return (
     <p className={cx('m-0 mt-3 flex-none text-xs text-muted', align === 'center' ? 'text-center' : 'text-left', className)}>
-      <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer" className="text-muted">
+      <a href="https://www.coingecko.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 align-middle text-muted">
+        <BrandLogo name="coingecko" />
         {t('dataBy')}
       </a>
-      {extra && ` · ${t('devnet')}`}
+      {extra && (
+        <>
+          {' · '}
+          <span className="inline-flex items-center gap-1 align-middle">
+            <BrandLogo name="solana" />
+            {t('devnet')}
+          </span>
+        </>
+      )}
     </p>
   )
 }
