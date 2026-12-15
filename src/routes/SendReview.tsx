@@ -127,7 +127,7 @@ export default function SendReview() {
           <TokenIcon token={d.token} size={18} />
           {t('tokenOn', { token: d.token })}
         </SummaryRow>
-        {isLink && <SummaryRow label={t('youPay')}>{formatLocal(a.localAmount, d.currency)}</SummaryRow>}
+        {isLink && <SummaryRow label={t('worthIn', { cur: d.currency })}>≈ {formatLocal(a.localAmount, d.currency)}</SummaryRow>}
         <SummaryRow label={t('rupiah')}>{rp(a.idr)}</SummaryRow>
         <SummaryRow label={t('rateRow')}>
           <span className="num">{t('rate', { token: d.token, rp: rp(a.rateIdr) })}</span>
