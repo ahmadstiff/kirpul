@@ -43,9 +43,11 @@ export const toBase = (ui: number, decimals = 6) => BigInt(Math.floor(Math.round
 export const formatPct = (value: number) =>
   `${nf('p1', { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(Math.abs(value))}%`
 
-/** "HKD 500" */
-export const formatLocal = (value: number, currency: string) =>
-  `${currency} ${nf('l2', { maximumFractionDigits: 2 }).format(value)}`
+/** "SGD 1.30", "KRW 1,338": always the currency's own number of decimals. */
+export function formatLocal(value: number, currency: string) {
+  const digits = new Intl.NumberFormat('en', { style: 'currency', currency }).resolvedOptions().maximumFractionDigits
+  return `${currency} ${nf(`l${digits}`, { minimumFractionDigits: digits, maximumFractionDigits: digits }).format(value)}`
+}
 
 /** "123.5K" untuk volume 24 jam. */
 export const formatCompact = (value: number) =>
