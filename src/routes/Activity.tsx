@@ -11,7 +11,7 @@ import {
 import { ExpiredBanner } from '../components/activity/ExpiredBanner'
 import { useRefundFlow } from '../components/activity/useRefundFlow'
 import { TransferRow } from '../components/TransferRow'
-import { Button, Chips, EmptyState, ErrorState, LinkButton, LoadingList, Pill } from '../components/ui'
+import { Button, Chips, CoinGeckoFooter, EmptyState, ErrorState, LinkButton, LoadingList, Pill } from '../components/ui'
 import { type ActivityItem, useActivity } from '../hooks/useActivity'
 import { activity } from '../i18n/activity'
 import { common } from '../i18n/common'
@@ -178,6 +178,7 @@ export default function Activity() {
               </section>
             ))
           )}
+          {items.length > 0 && <CoinGeckoFooter />}
         </>
       )}
 

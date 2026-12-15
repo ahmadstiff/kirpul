@@ -7,7 +7,7 @@ import { formatDate, formatRp, formatToken, shortAddress } from '../../lib/forma
 import { useT } from '../../lib/i18n'
 import { Icon } from '../Icon'
 import { STATUS_PILL } from '../TransferRow'
-import { Avatar, Button, IconButton, Pill } from '../ui'
+import { Avatar, Button, CoinGeckoFooter, IconButton, Pill } from '../ui'
 import { displayName } from './activityLogic'
 
 function Row({ label, children }: { label: string; children: ReactNode }) {
@@ -118,6 +118,7 @@ export function ActivityDetailSheet({
             <Icon name="ext" size={16} />
           </a>
         </div>
+        <CoinGeckoFooter />
       </div>
     </div>
   )

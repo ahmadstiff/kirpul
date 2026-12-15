@@ -7,7 +7,7 @@ import { formatRp, formatShortDate, formatToken } from '../../lib/format'
 import { useT } from '../../lib/i18n'
 import { Icon } from '../Icon'
 import { TransferRow, useTimeLeft } from '../TransferRow'
-import { Avatar, CoinGeckoFooter, EmptyState, ErrorState, LinkButton, LoadingList, Pill, SectionHead } from '../ui'
+import { Avatar, EmptyState, ErrorState, LinkButton, LoadingList, Pill, SectionHead } from '../ui'
 
 const sharePath = (item: ActivityItem) => `/send/share/${item.id}`
 
@@ -127,7 +127,6 @@ export function HomeLists() {
           ))}
         </div>
       )}
-      {(waiting.length > 0 || latest.length > 0) && <CoinGeckoFooter />}
     </>
   )
 }

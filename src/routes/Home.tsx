@@ -8,6 +8,7 @@ import { HomeLists } from '../components/home/HomeLists'
 import { PromoCard } from '../components/home/PromoCard'
 import { RateCard } from '../components/home/RateCard'
 import { useIsDesktop } from '../components/home/useMediaQuery'
+import { CoinGeckoFooter } from '../components/ui'
 import { useActivity } from '../hooks/useActivity'
 import { shortAddress } from '../lib/format'
 import { useOnboarding } from '../stores/onboarding'
@@ -36,7 +37,12 @@ export default function Home() {
         <PromoCard className="mt-3.5 lg:hidden" />
         {isDesktop && <RateCard enabled={isDesktop} />}
       </div>
-      {publicKey && <HomeLists />}
+      {publicKey && (
+        <>
+          <HomeLists />
+          <CoinGeckoFooter />
+        </>
+      )}
     </div>
   )
 }
