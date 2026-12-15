@@ -57,7 +57,15 @@ export default function SendAmount() {
         if (canContinue) navigate('/send/review')
       }}
     >
-      <TopBar title={t('enterAmount')} back={back} />
+      <TopBar
+        title={
+          <span className="flex flex-col items-center leading-tight">
+            {t('enterAmount')}
+            <span className="text-xs font-medium text-muted">{isLink ? ts('modeLink') : ts('modeAddress')}</span>
+          </span>
+        }
+        back={back}
+      />
 
       <button
         type="button"
@@ -68,7 +76,7 @@ export default function SendAmount() {
           {(name.trim()[0] ?? '?').toUpperCase()}
         </span>
         <span className="max-w-40 truncate text-sm font-bold">{t('toName', { name })}</span>
-        <span className="text-xs text-mint">{isLink ? ts('modeLink') : ts('modeAddress')}</span>
+        <Icon name="chev" size={14} className="text-white/60" />
       </button>
 
       {!a.publicKey && <ConnectPrompt next="/send/amount" />}
