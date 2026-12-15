@@ -8,6 +8,7 @@
     "dev:api": "bun --watch server/dev.ts",
     "dev:all": "bun run --parallel dev dev:api",
     "build": "tsc -b && vite build",
+    "bundle:api": "bun build api/server.ts --target=bun --outfile=api/server.bundle.js && mv api/server.bundle.js api/server.ts",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
