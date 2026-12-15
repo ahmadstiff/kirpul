@@ -9,7 +9,7 @@ import { cx } from './ui'
 /**
  * Three layouts:
  * - app: floating bottom nav (mobile) + sidebar (desktop). Home, Activity, Analytics, Profile.
- * - flow: no bottom nav on mobile, sidebar on desktop, 480px content. Connect and the Send flow.
+ * - flow: no bottom nav on mobile; sidebar and a centered panel with 480px content on desktop. Connect and the Send flow.
  * - bare: no navigation. Welcome and the recipient claim pages.
  */
 export function AppShell({ bare = false }: { bare?: boolean }) {
@@ -41,7 +41,7 @@ export function AppShell({ bare = false }: { bare?: boolean }) {
           <main
             className={cx(
               'mx-auto flex min-h-dvh w-full min-w-0 flex-col px-5 pt-3 lg:min-h-0 lg:px-0 lg:pt-2',
-              shell === 'app' ? 'max-w-mobile pb-[112px] lg:max-w-desktop lg:pb-0' : 'max-w-mobile pb-6 lg:max-w-[480px]',
+              shell === 'app' ? 'max-w-mobile pb-[112px] lg:max-w-desktop lg:pb-0' : 'max-w-mobile pb-6 lg:max-w-[544px] lg:rounded-frame lg:bg-surface lg:p-8 lg:shadow-soft',
             )}
           >
             <Outlet />
