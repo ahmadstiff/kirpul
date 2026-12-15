@@ -36,4 +36,4 @@ To change a file you don't own, write the change in your own area and log it her
 - Dependency added with `bun add --exact jsqr` (QR scan). package.json and bun.lock changed only by that line.
 - Uses createTransferIx({ mint }) from src/lib/program.ts for USDC and USDT, claimIx/refundIx with the transfer's mint. USDT shows as available only when VITE_USDT_MINT is set.
 - Calls /api/prices, /api/chart, /api/cashout (shows `notListed` Reku without a rate, spreadPct may be null), /api/portfolio (≈ Rp under Home balance, key ['portfolio', owner], invalidated after every tx), /api/analytics (rateIdrAtSend per pda for Analytics), /api/claim/relay.
-- Frontend no longer uses @solana/wallet-adapter-react-ui (custom Connect screen). The package is still in package.json; safe to remove later.
+- Frontend no longer uses @solana/wallet-adapter-react-ui (custom Connect screen), and the package has been removed.
