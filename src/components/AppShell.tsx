@@ -40,8 +40,10 @@ export function AppShell({ bare = false }: { bare?: boolean }) {
         <ViewTransition default="page">
           <main
             className={cx(
-              'mx-auto flex min-h-dvh w-full min-w-0 flex-col px-5 pt-3 lg:min-h-0 lg:px-0 lg:pt-2',
-              shell === 'app' ? 'max-w-mobile pb-[112px] lg:max-w-desktop lg:pb-0' : 'max-w-mobile pb-6 lg:max-w-[544px] lg:rounded-frame lg:bg-surface lg:p-8 lg:shadow-soft',
+              'mx-auto flex min-h-dvh w-full min-w-0 flex-col px-5 pt-3 lg:min-h-0',
+              shell === 'app'
+                ? 'max-w-mobile pb-[112px] lg:max-w-desktop lg:px-0 lg:pt-2 lg:pb-0'
+                : 'max-w-mobile pb-6 lg:max-w-[544px] lg:rounded-frame lg:bg-white/55 lg:p-8 lg:shadow-soft',
             )}
           >
             <Outlet />
