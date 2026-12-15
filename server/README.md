@@ -66,4 +66,4 @@ bunx --bun vitest run -c vitest.server.config.ts   # sama, di runtime Bun
    curl -s "https://<domain>/api/analytics?sender=<wallet devnet>" | head -c 400
    curl -si https://<domain>/c/11111111111111111111111111111111 | grep -iE "^HTTP|content-type"   # SPA 200 HTML
    ```
-4. Bila `/api/health` menunjukkan path `/api/server`, `server/vercel-path.ts` sudah memulihkannya lewat `__path`. Bila fungsi Bun gagal jalan, hapus `bunVersion` dari `vercel.json` (fungsi akan jalan di Node; entry hanya memakai Web fetch). Langkah cadangan ini belum dicoba.
+4. Bila `/api/health` menunjukkan path `/api/server`, `server/vercel-path.ts` sudah memulihkannya lewat `__path`. Build Vercel menjalankan `bun run bundle:api`, yang menimpa `api/server.ts` dengan satu file hasil `bun build`. Tanpa itu fungsi gagal: file tracing Vercel mengikuti cabang CJS paket (`@noble/hashes`, `uuid`, `@solana/codecs`), sedangkan Bun memuat cabang ESM. Runtime Node juga gagal (`ERR_REQUIRE_ESM` dari `rpc-websockets`).
