@@ -95,7 +95,45 @@
   border-radius: 12px;
 }
 
+/* Route transitions (<ViewTransition default="page"> in AppShell). */
+::view-transition-group(.page) {
+  animation: none;
+}
+/* app and flow differ in width on desktop: keep snapshots at their real size. */
+::view-transition-old(.page),
+::view-transition-new(.page) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+}
+::view-transition-old(.page) {
+  animation: page-out 120ms ease-out both;
+}
+::view-transition-new(.page) {
+  animation: page-in 240ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 240ms;
+}
+/* Keep the bottom nav above the page snapshots passing behind it. */
+::view-transition-group(bottom-nav) {
+  z-index: 1;
+}
+@keyframes page-out {
+  to { opacity: 0; }
+}
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(8px); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;

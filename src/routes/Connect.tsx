@@ -23,6 +23,11 @@ export default function Connect() {
   const markSeen = useOnboarding((s) => s.markSeen)
   const { connectTo, entryOf, pending, error, connected } = useConnectWallet()
 
+  // Fetch the Home chunk early so the redirect after connecting does not wait on a download.
+  useEffect(() => {
+    void import('./Home')
+  }, [])
+
   useEffect(() => {
     if (connected && publicKey) {
       markSeen()
