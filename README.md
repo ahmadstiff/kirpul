@@ -3,6 +3,7 @@
 **Kirpul** ("Kirim Pulang", send home) sends USDC or USDT on Solana to family in Indonesia through a claim link, shows the value in rupiah, and points to the local exchange with the best rate to cash out.
 
 - Live app: https://kirpul.vercel.app
+- Demo video: https://youtu.be/pW4f8MOKF-k
 - Track: Consumer Apps, Long Tail (CoinGecko API Hackathon on Solana)
 - Repo: https://github.com/ahmadstiff/kirpul
 
