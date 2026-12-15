@@ -25,7 +25,7 @@ export default function Welcome() {
       <div className="flex grow flex-col lg:grid lg:grow-0 lg:grid-cols-2 lg:items-center lg:gap-14">
         <WelcomeArt />
         <div className="flex grow flex-col">
-          <h1 className="m-0 mt-5 text-[32px] leading-[1.12] font-bold tracking-[-0.035em]">
+          <h1 className="m-0 mt-5 text-[32px] leading-[1.12] font-bold tracking-[-0.035em] lg:mt-0 lg:text-[44px]">
             {t('headline1')}
             <br />
             <span className="text-green-m">{t('headline2')}</span>
